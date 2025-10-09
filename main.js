@@ -45,8 +45,40 @@ const answers = [
 ];
 
 
+let currentIndex = 0;
 const previous = document.querySelector('.previous-btn');
 const showAnswer = document.querySelector('.show-answer');
 const next = document.querySelector('.next-btn');
 
+function loadQuestions() {
+  const firstQuestion = questions[0];
+  document.querySelector('.content').innerHTML = `<p>${firstQuestion.question}</p>`;
+}
 
+// ✅ Run after HTML loads
+document.addEventListener('DOMContentLoaded', () => {
+  loadQuestions();
+});
+
+previous.addEventListener('click', () => {
+ currentIndex --;
+ if(currentIndex>=0){
+   let test = questions[currentIndex];
+    document.querySelector('.content').innerHTML = `<p>${test.question}</p>`;
+ }
+
+});
+
+showAnswer.addEventListener('click', () => {
+  let test = answers[currentIndex];
+  document.querySelector('.content').innerHTML = `<p>${test.answer}</p>`;
+});
+
+next.addEventListener('click', () => {
+
+  currentIndex++;
+  if (currentIndex < questions.length) {
+    let test = questions[currentIndex];
+    document.querySelector('.content').innerHTML = `<p>${test.question}</p>`;
+  }
+});

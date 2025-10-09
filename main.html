@@ -10,10 +10,20 @@
 
   <h4>Flash Cards</h4>
 
-  <div id="progress-bar"></div>
+ <div id="progress-container">
+  <div id="progress-bar">
+    <div id="progress-fill"></div>
+  </div>
+  <div class="q-numbers">
+    <span id="solved">1</span> of 20
+  </div>
+</div>
+
 
   <div id="card-container">
-    <div id="card"></div>
+    <div id="card">
+      <p id="content" class="content"></p>
+    </div>
     <div id="buttons">
       <button class="navigation previous-btn"> &lt; Previous</button>
       <button id="show-answer" class="show-answer">Show Answer</button>
