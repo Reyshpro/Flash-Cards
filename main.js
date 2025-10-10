@@ -49,6 +49,10 @@ let currentIndex = 0;
 const previous = document.querySelector('.previous-btn');
 const showAnswer = document.querySelector('.show-answer');
 const next = document.querySelector('.next-btn');
+const progressFill = document.querySelector('.progress-fill');
+let solved = document.querySelector('.solved');
+let solvedNum= 1;
+let progress = 1;
 
 function loadQuestions() {
   const firstQuestion = questions[0];
@@ -61,12 +65,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 previous.addEventListener('click', () => {
- currentIndex --;
- if(currentIndex>=0){
-   let test = questions[currentIndex];
-    document.querySelector('.content').innerHTML = `<p>${test.question}</p>`;
- }
+  if(currentIndex > 0){
+    currentIndex--;
+    content.innerHTML = `<p>${questions[currentIndex].question}</p>`;
+    
+    progress = ((currentIndex + 1) / questions.length) * 100;
+    progressFill.style.width = progress + '%';
 
+    solvedNum = currentIndex + 1;
+    solved.innerHTML = `${solvedNum}`;
+  }
 });
 
 showAnswer.addEventListener('click', () => {
@@ -75,10 +83,14 @@ showAnswer.addEventListener('click', () => {
 });
 
 next.addEventListener('click', () => {
+  if(currentIndex < questions.length - 1){
+    currentIndex++;
+    content.innerHTML = `<p>${questions[currentIndex].question}</p>`;
 
-  currentIndex++;
-  if (currentIndex < questions.length) {
-    let test = questions[currentIndex];
-    document.querySelector('.content').innerHTML = `<p>${test.question}</p>`;
+    progress = ((currentIndex + 1) / questions.length) * 100;
+    progressFill.style.width = progress + '%';
+
+    solvedNum = currentIndex + 1;
+    solved.innerHTML = `${solvedNum}`;
   }
 });
