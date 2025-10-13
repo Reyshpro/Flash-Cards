@@ -44,53 +44,59 @@ const answers = [
   { id: 20, answer: "'==' checks for value equality, '!=' checks for value inequality (not equal)." }
 ];
 
-
 let currentIndex = 0;
 const previous = document.querySelector('.previous-btn');
-const showAnswer = document.querySelector('.show-answer');
 const next = document.querySelector('.next-btn');
+const showAnswer = document.querySelector('.show-answer');
 const progressFill = document.querySelector('.progress-fill');
 let solved = document.querySelector('.solved');
-let solvedNum= 1;
-let progress = 1;
+let solvedNum = 1;
 
-function loadQuestions() {
-  const firstQuestion = questions[0];
-  document.querySelector('.content').innerHTML = `<p>${firstQuestion.question}</p>`;
+const card = document.getElementById('card');
+const front = document.getElementById('content-front');
+const back = document.getElementById('content-back');
+
+function loadQuestion(index) {
+  front.innerHTML = `<p>${questions[index].question}</p>`;
+  back.innerHTML = `<p>${answers[index].answer}</p>`;
 }
 
-// ✅ Run after HTML loads
+// Initialize first question
 document.addEventListener('DOMContentLoaded', () => {
-  loadQuestions();
+  loadQuestion(currentIndex);
 });
 
-previous.addEventListener('click', () => {
-  if(currentIndex > 0){
-    currentIndex--;
-    content.innerHTML = `<p>${questions[currentIndex].question}</p>`;
-    
-    progress = ((currentIndex + 1) / questions.length) * 100;
-    progressFill.style.width = progress + '%';
+// Show answer button
+showAnswer.addEventListener('click', () => {
+  card.classList.toggle('flipped');
+  showAnswer.textContent = card.classList.contains('flipped') ? "Show Question" : "Show Answer";
+});
 
-    solvedNum = currentIndex + 1;
-    solved.innerHTML = `${solvedNum}`;
+// Next / Previous buttons
+function updateCard(direction) {
+  card.classList.remove('flipped'); // reset flip
+  card.classList.remove('animate-next', 'animate-prev');
+  void card.offsetWidth; 
+  card.classList.add(direction === 'next' ? 'animate-next' : 'animate-prev');
+
+  loadQuestion(currentIndex);
+
+  // Update progress
+  progressFill.style.width = ((currentIndex + 1) / questions.length) * 100 + "%";
+  solvedNum = currentIndex + 1;
+  solved.innerHTML = `${solvedNum}`;
+}
+
+previous.addEventListener('click', () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    updateCard('prev');
   }
 });
 
-showAnswer.addEventListener('click', () => {
-  let test = answers[currentIndex];
-  document.querySelector('.content').innerHTML = `<p>${test.answer}</p>`;
-});
-
 next.addEventListener('click', () => {
-  if(currentIndex < questions.length - 1){
+  if (currentIndex < questions.length - 1) {
     currentIndex++;
-    content.innerHTML = `<p>${questions[currentIndex].question}</p>`;
-
-    progress = ((currentIndex + 1) / questions.length) * 100;
-    progressFill.style.width = progress + '%';
-
-    solvedNum = currentIndex + 1;
-    solved.innerHTML = `${solvedNum}`;
+    updateCard('next');
   }
 });
